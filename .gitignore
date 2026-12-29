@@ -1,0 +1,54 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+
+# Node.js and React
+node_modules/
+dist/
+build/
+.vite/
+
+# Runtime and generated files
+runtime/
+*.log
+*.tmp
+*.pid
+
+# Network packet captures
+captures/
+*.pcap
+*.pcapng
+
+# Database and persistent storage
+postgres-data/
+docker-data/
+*.dump
+
+# Local configuration
+*.local
+docker-compose.override.yml
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
