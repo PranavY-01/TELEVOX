@@ -1,0 +1,28 @@
+name: televox
+services:
+  db:
+    image: postgres:17.10-alpine
+    environment:
+      POSTGRES_DB: televox
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap
+    secrets: [bootstrap]
+    volumes: [records:/var/lib/postgresql/data]
+    networks: [data, local]
+    ports: ["127.0.0.1:${DB_PORT:-5433}:5432"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","televox"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+    mem_limit: 512m
+    logging:
+      options: {max-size: 5m, max-file: "2"}
+secrets:
+  bootstrap:
+    file: ../../runtime/bootstrap
+volumes:
+  records:
+networks:
+  data: {internal: true}
+  local:
+    driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}

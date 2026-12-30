@@ -52,3 +52,16 @@ docker-compose.override.yml
 .idea/
 .DS_Store
 Thumbs.db
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.local.yml
+*.p8
+*.csr
+*.der
+*.jks
+*.pcapng
+client.keys

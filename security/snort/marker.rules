@@ -1,0 +1,1 @@
+alert tcp 10.210.101.10 any -> 10.210.105.10 8080 (msg:"TELEVOX lab marker"; flow:to_server,established; content:"X-Televox|3a 20|lab-pulse-1",nocase; sid:1000001; rev:1;)
